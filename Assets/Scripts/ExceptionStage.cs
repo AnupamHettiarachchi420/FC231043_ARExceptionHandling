@@ -334,9 +334,8 @@ public class ExceptionStage : MonoBehaviour
 
         var tmp = go.AddComponent<TextMeshPro>();
         tmp.text = hasTry ? label + "\n<size=60%>try { }</size>" : label;
-        tmp.enableAutoSizing = true;
-        tmp.fontSizeMin = 0.04f;
-        tmp.fontSizeMax = 0.25f;
+        tmp.enableAutoSizing = false;
+        tmp.fontSize = Mathf.Clamp(1.5f / Mathf.Max(label.Length, 1), 0.06f, 0.2f);
         tmp.fontStyle = FontStyles.Bold;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = new Color(0.06f, 0.09f, 0.16f);
@@ -356,13 +355,12 @@ public class ExceptionStage : MonoBehaviour
         go.transform.SetParent(stageRoot, false);
         var tmp = go.AddComponent<TextMeshPro>();
         tmp.text = typeName;
-        tmp.enableAutoSizing = true;
-        tmp.fontSizeMin = 0.04f;
-        tmp.fontSizeMax = 0.2f;
+        tmp.enableAutoSizing = false;
+        tmp.fontSize = Mathf.Clamp(2.6f / Mathf.Max(typeName.Length, 1), 0.08f, 0.18f);
         tmp.fontStyle = FontStyles.Bold;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = new Color(1f, 0.55f, 0.55f);
-        tmp.rectTransform.sizeDelta = new Vector2(0.30f, 0.05f);
+        tmp.rectTransform.sizeDelta = new Vector2(0.40f, 0.05f);
         tokenLabel = tmp;
     }
 

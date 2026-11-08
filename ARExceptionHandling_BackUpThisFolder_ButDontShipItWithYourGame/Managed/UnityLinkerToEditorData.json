@@ -335,13 +335,7 @@
           },
           {
             "name": "LineRenderer",
-            "scenes": [
-              "Assets/Scenes/Scene1_NormalFlow.unity",
-              "Assets/Scenes/Scene2_TryCatch.unity",
-              "Assets/Scenes/Scene3_Propagation.unity",
-              "Assets/Scenes/Scene4_CatchOrder.unity",
-              "Assets/Scenes/Scene5_Finally.unity"
-            ],
+            "scenes": [],
             "dependencyType": 0,
             "icon": null
           },
@@ -1209,13 +1203,7 @@
           },
           {
             "name": "MeshCollider",
-            "scenes": [
-              "Assets/Scenes/Scene1_NormalFlow.unity",
-              "Assets/Scenes/Scene2_TryCatch.unity",
-              "Assets/Scenes/Scene3_Propagation.unity",
-              "Assets/Scenes/Scene4_CatchOrder.unity",
-              "Assets/Scenes/Scene5_Finally.unity"
-            ],
+            "scenes": [],
             "dependencyType": 0,
             "icon": null
           },
