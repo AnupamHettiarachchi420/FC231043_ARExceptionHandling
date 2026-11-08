@@ -333,13 +333,11 @@ public class ExceptionStage : MonoBehaviour
         go.transform.localPosition = rot * new Vector3(0f, 0f, -(frameDepth / 2f + 0.001f));
 
         var tmp = go.AddComponent<TextMeshPro>();
-        tmp.text = hasTry ? label + "\n<size=60%>try { }</size>" : label;
-        tmp.enableAutoSizing = false;
-        tmp.fontSize = Mathf.Clamp(1.5f / Mathf.Max(label.Length, 1), 0.06f, 0.2f);
+        string text = "<nobr>" + label + "</nobr>" + (hasTry ? "\n<size=60%>try { }</size>" : "");
         tmp.fontStyle = FontStyles.Bold;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = new Color(0.06f, 0.09f, 0.16f);
-        tmp.rectTransform.sizeDelta = new Vector2(frameWidth - 0.01f, frameHeight - 0.005f);
+        FitLabel(tmp, text, frameWidth * 0.92f, frameHeight * 0.8f);
     }
 
     private void CreateToken(string typeName, Vector3 localPos)
@@ -354,14 +352,25 @@ public class ExceptionStage : MonoBehaviour
         var go = new GameObject("TokenLabel");
         go.transform.SetParent(stageRoot, false);
         var tmp = go.AddComponent<TextMeshPro>();
-        tmp.text = typeName;
-        tmp.enableAutoSizing = false;
-        tmp.fontSize = Mathf.Clamp(2.6f / Mathf.Max(typeName.Length, 1), 0.08f, 0.18f);
         tmp.fontStyle = FontStyles.Bold;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = new Color(1f, 0.55f, 0.55f);
-        tmp.rectTransform.sizeDelta = new Vector2(0.40f, 0.05f);
+        FitLabel(tmp, "<nobr>" + typeName + "</nobr>", 0.46f, 0.05f);
         tokenLabel = tmp;
+    }
+
+    private static void FitLabel(TMP_Text tmp, string text, float width, float height)
+    {
+        const float testFont = 10f;
+        tmp.enableAutoSizing = false;
+        tmp.rectTransform.sizeDelta = new Vector2(width, height);
+        tmp.fontSize = testFont;
+        tmp.text = text;
+        Vector2 size = tmp.GetPreferredValues(text, 1000f, 1000f);
+        float k = Mathf.Min(1f,
+            width / Mathf.Max(size.x, 0.0001f),
+            height / Mathf.Max(size.y, 0.0001f));
+        tmp.fontSize = Mathf.Max(testFont * k, 0.02f);
     }
 
     private void RemoveToken()

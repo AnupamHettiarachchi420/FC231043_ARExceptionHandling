@@ -101,7 +101,7 @@ public class LessonController : MonoBehaviour
     {
         step = 0;
         stage.ResetStage(lesson.rootFrame, lesson.rootHasTry);
-        stage.Say("Press Next to run the first line.");
+        stage.Say("Press Next to run the first line. Drag to rotate the view, pinch to resize.");
         RenderCode(-1, false);
         codeTitle.text = "CODE   0 / " + lesson.steps.Length;
     }
