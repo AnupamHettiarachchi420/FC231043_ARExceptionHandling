@@ -34,10 +34,22 @@ public class ARPlacer : MonoBehaviour
         if (raycastManager == null) raycastManager = GetComponent<ARRaycastManager>();
         if (planeManager == null) planeManager = GetComponent<ARPlaneManager>();
 
+        // Do the same for the scene objects, by name (including switched-off ones)
+        if (contentRoot == null) contentRoot = FindByName("ContentRoot");
+        if (controlsPanel == null) controlsPanel = FindByName("ControlsPanel");
+        if (hintPanel == null) hintPanel = FindByName("HintPanel");
+
         // Planes are still detected (so taps can hit them), but nothing is drawn
         if (planeManager != null) planeManager.planePrefab = null;
 
         cam = Camera.main;
+    }
+
+    private static GameObject FindByName(string objectName)
+    {
+        foreach (Transform t in FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (t.name == objectName) return t.gameObject;
+        return null;
     }
 
     private void Update()

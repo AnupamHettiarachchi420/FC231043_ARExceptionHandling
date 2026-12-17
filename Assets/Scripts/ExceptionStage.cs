@@ -50,15 +50,23 @@ public class ExceptionStage : MonoBehaviour
         for (int i = stageRoot.childCount - 1; i >= 0; i--)
         {
             Transform c = stageRoot.GetChild(i);
-            if (c.name.StartsWith("Frame") || c.name.StartsWith("Token"))
+            if (c.name.StartsWith("Frame") || c.name.StartsWith("Token") || c.name.StartsWith("Gate"))
                 Destroy(c.gameObject);
         }
         frames.Clear();
         output.Clear();
 
+        // Text only initialises while its object is active, so switch the stage on
+        // for a moment (it is never drawn, because it is switched off again straight away)
+        GameObject rootObject = stageRoot.gameObject;
+        bool wasActive = rootObject.activeSelf;
+        if (!wasActive) rootObject.SetActive(true);
+
         Frame root = CreateFrame(rootLabel, rootHasTry, 0);
         root.root.transform.localPosition = SlotCenter(0);
         frames.Add(root);
+
+        if (!wasActive) rootObject.SetActive(false);
     }
 
     public void Say(string message) { Say(message, Color.white); }
@@ -366,7 +374,19 @@ public class ExceptionStage : MonoBehaviour
         tmp.rectTransform.sizeDelta = new Vector2(width, height);
         tmp.fontSize = testFont;
         tmp.text = text;
-        Vector2 size = tmp.GetPreferredValues(text, 1000f, 1000f);
+
+        Vector2 size;
+        try
+        {
+            size = tmp.GetPreferredValues(text, 1000f, 1000f);
+        }
+        catch (System.Exception)
+        {
+            // Measuring failed: use a safe size based on the text length instead
+            tmp.fontSize = Mathf.Clamp(2.4f / Mathf.Max(text.Length, 1), 0.06f, 0.3f);
+            return;
+        }
+
         float k = Mathf.Min(1f,
             width / Mathf.Max(size.x, 0.0001f),
             height / Mathf.Max(size.y, 0.0001f));

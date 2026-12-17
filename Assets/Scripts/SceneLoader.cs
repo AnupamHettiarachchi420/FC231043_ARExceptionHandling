@@ -6,6 +6,7 @@ using UnityEngine.XR.Management;
 
 public class SceneLoader : MonoBehaviour
 {
+    [SerializeField] private bool restartXr = true;
     private bool loading;
 
     public void Load(string sceneName)
@@ -18,19 +19,21 @@ public class SceneLoader : MonoBehaviour
     {
         loading = true;
 
-        // Stop the AR session in this scene before leaving it
-        ARSession session = FindFirstObjectByType<ARSession>();
+        // Only needed when leaving an AR scene (the menu and quiz have no AR session)
+        ARSession session = FindAnyObjectByType<ARSession>();
         if (session != null)
         {
             session.enabled = false;
             yield return null;
-        }
 
-        // Restart the XR system so the next scene starts with fresh AR subsystems
-        LoaderUtility.Deinitialize();
-        yield return null;
-        LoaderUtility.Initialize();
-        yield return null;
+            if (restartXr)
+            {
+                LoaderUtility.Deinitialize();
+                yield return null;
+                LoaderUtility.Initialize();
+                yield return null;
+            }
+        }
 
         SceneManager.LoadScene(sceneName);
     }
